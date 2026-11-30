@@ -141,6 +141,19 @@ is UniFi at `https://10.0.1.1`.
 - **Check:** `ssh ha 'ha core check'` is clean and the Monitoring dashboard
   shows 0 active problems.
 
+## Local AI on the Framework (separate hardware, not a container)
+
+- **For:** the llama.cpp chat page and its API on the Framework desktop. The
+  model runs on demand (a desktop button, the Home Assistant `Local AI`
+  switch or Siri), so it is often off.
+- **Reach:** `https://ai-web.home.example.com` (Traefik route in
+  `rules/routers.yml` to `LOCAL_AI_URL` in `.env`), or the Framework
+  directly on port 8080. The page asks for its API key once per browser.
+- **Needs:** a DNS rewrite of `ai-web` to this host, and a UniFi rule that
+  lets this host reach the Framework on TCP 8080.
+- **Check:** `curl -s -o /dev/null -w '%{http_code}\n' https://ai-web.home.example.com/health`
+  gives 200 while the model service runs and 502 while it is off.
+
 ## Native on the host (not containers)
 
 | Unit | What | Source | Secret it reads |
