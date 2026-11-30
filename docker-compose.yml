@@ -159,6 +159,7 @@ services:
       - SCRYPTED_URL=${SCRYPTED_URL:?set SCRYPTED_URL in .env}
       - NAS_URL=${NAS_URL:?set NAS_URL in .env}
       - HA_URL=${HA_URL:?set HA_URL in .env}
+      - LOCAL_AI_URL=${LOCAL_AI_URL:?set LOCAL_AI_URL in .env}
     volumes:
       - ./rules:/rules:ro
       - ./certs:/certs:ro

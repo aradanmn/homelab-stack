@@ -55,6 +55,17 @@ http:
       tls: {}
       service: homeassistant-svc
 
+    # llama.cpp chat page and API on the Framework desktop. The model is started on
+    # demand, so a 502 here usually just means it is off. Needs a DNS rewrite of this
+    # name to the Docker host and a UniFi rule letting this host reach the Framework
+    # on 8080.
+    ai-rtr:
+      rule: "Host(`ai-web.{{ env "DOMAIN" }}`)"
+      entryPoints:
+        - websecure
+      tls: {}
+      service: ai-svc
+
     # Exists ONLY to make Traefik request the wildcard certificate, through
     # its tls.domains: Traefik never requests a wildcard from the names it
     # sees in traffic, it needs an explicit declaration, and that is a
@@ -98,6 +109,11 @@ http:
       loadBalancer:
         servers:
           - url: "{{ env "HA_URL" }}"
+
+    ai-svc:
+      loadBalancer:
+        servers:
+          - url: "{{ env "LOCAL_AI_URL" }}"
 
   # This must live under http: -- Traefik's file provider treats a top-level
   # serversTransports as unrelated to the HTTP config, which silently broke
