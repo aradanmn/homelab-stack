@@ -182,7 +182,7 @@ services:
   # socket, no API credentials, so it holds nothing worth stealing).
   glances:
     container_name: glances
-    image: nicolargo/glances:4.5.9-full
+    image: nicolargo/glances:4.5.10-full
     restart: always
     pid: host
     networks:
