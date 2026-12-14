@@ -244,7 +244,7 @@ services:
   # Update it before AdGuard Home itself (docs/updating.md).
   adguard-sync:
     container_name: adguard-sync
-    image: ghcr.io/bakito/adguardhome-sync:v0.10.2
+    image: ghcr.io/bakito/adguardhome-sync:v0.10.3
     restart: always
     networks:
       - proxy
