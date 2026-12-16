@@ -103,6 +103,7 @@ written byte-for-byte; the bootstrap token itself is written to
 | `bitwarden-secretsmanager-token` | the unit's own credential | interactive `bws` |
 | `gh-token.env` | claude `github-token-claude-lxc105` (classic PAT, `repo project read:org`), written as one `GH_TOKEN=...` line | `gh` in interactive sessions and in `render_session.py`'s SessionEnd/UserPromptSubmit hooks, through `~/.profile` and the two user units below (#24 step 4d) |
 | `claude-code-oauth.env` | claude `claude-code-oauth-env` (optional; one `CLAUDE_CODE_OAUTH_TOKEN=<token>` line, the whole line is the secret value) | interactive shells of the `claude` user only, through `~/.bashrc`; see "The Claude Code long-lived token" below. **Never** given to Remote Control |
+| `ashen-daily-sessions.env` | claude `ashen-daily-sessions-env` (optional; `ASHEN_FIRE_TRIGGER_<ROLE>=` and `ASHEN_FIRE_TOKEN_<ROLE>=` lines, the ids and per-routine fire tokens of the four Ashen Depths scheduled tasks, made in claude.ai/code) | the `ashen-daily-sessions` user unit (`EnvironmentFile=`), which starts the Ashen Depths sessions each morning; see ashen-depths `tools/daily-sessions/README.md` (ashen-depths #225) |
 | `unifi` | optional, same name | none automated (interactive UniFi API); absent from the vault means absent from the tmpfs |
 
 The first rows and the gh token are

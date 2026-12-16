@@ -34,6 +34,7 @@ declare -A OPTIONAL=(
   [healthchecks-ping-url]=healthchecks-ping-url  # no host consumer since 2026-11-07 (the HA dead-man automation holds its own copy); kept while the vault entry exists
   [unifi]=unifi
   [claude-code-oauth-env]=claude-code-oauth.env  # one CLAUDE_CODE_OAUTH_TOKEN=... line from `claude setup-token`; sourced by ~/.bashrc ONLY, never by a unit or ~/.profile (docs/secrets.md)
+  [ashen-daily-sessions-env]=ashen-daily-sessions.env  # ASHEN_FIRE_TRIGGER_<ROLE>= and ASHEN_FIRE_TOKEN_<ROLE>= lines (routine ids + fire tokens); loaded by the ashen-daily-sessions user unit (ashen-depths #225)
 )
 # $OUT/gh-token.env is one "GH_TOKEN=<classic PAT>" line (claude_sessions#24
 # step 4d). Env-file form rather than a bare value because it has two readers:
