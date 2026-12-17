@@ -66,20 +66,23 @@ reports "All off" with lights on. Use Home, "On right now".
   the lights (office strip in Office, the entertainment and aquarium strips in
   Family Room, Keurig in Kitchen, and so on). The ones that matter ask "are you
   sure?" on the icon: radon fan, aquarium pump and heater, mini fridge, Venmar,
-  WD My Book (the Time Machine disk) and the Lutron hub. **Read-only, no
+  WD My Book (the Time Machine disk), the Lutron hub, and the two computers:
+  the Framework PC (Office) and the Steam Machine (entertainment strip). **Read-only, no
   switch (2026-11-10):** the NAS outlet (Office), and the modem, UniFi gateway
-  and switch and the Mac Mini homelab host (Utility Room) are shown as power
+  and switch and the homelab host (Utility Room) are shown as power
   tiles (watts, tap for details), never as toggles, because switching them off
   from a dashboard cuts power to the NAS's RAID or cuts off the way back (you
-  would have to go to the plug). **Not shown anywhere:** the four outlets with
-  nothing in use: Computer Desk `Tapo P316M_4` and `_6` (`switch.framework_desktop`),
-  and the Aquarium strip's two spares. The strips' "auto-off",
+  would have to go to the plug). **Not shown anywhere:** the three outlets with
+  nothing in use: Computer Desk `Tapo P316M_6` (`switch.framework_desktop`, a
+  stale id: the Framework is NOT on it) and the Aquarium strip's two spares. The strips' "auto-off",
   "auto-update" and LED switches are settings, not outlets, and are not shown.
   The Office strip (Tapo name "Computer Desk Power Strip") has CalDigit Dock,
-  Desk Outlet, the HP DeskJet 2952 printer (the plug is still named "HP Envy"
-  in the Tapo app, so the Home tile overrides the name) and three never-named
-  plugs: `Tapo P316M_3`, `_4` and `_6`. `_6` (entity `switch.framework_desktop`)
-  has nothing plugged in and is not shown anywhere.
+  Desk Outlet, Ugreen NAS (outlet 3, `_3_3`), Framework PC (outlet 4,
+  `switch.unnamed_p316m_tapo_p316m_4_2`), HP DeskJet (outlet 5, `_5_2`) and
+  one never-named plug, `Tapo P316M_6` (entity `switch.framework_desktop`),
+  with nothing plugged in. Tapo names were updated 2026-12-16; on the
+  entertainment strip (HS300) plug 2 is now the Steam Machine (it was the
+  Framework).
   **The NAS is on outlet 3** (Scott, 2026-11-09): `switch.unnamed_p316m_tapo_p316m_3_3`,
   power `sensor.unnamed_p316m_tapo_p316m_3_current_consumption_3`. It was
   identified from the Tapo history (a spike to 48 W at 17:15 on 2026-11-06 when
@@ -300,7 +303,8 @@ the cost of the plug named "Mac Mini Proxmox", and
 2026-11-09: the sensor names are built from the plugs' own names (the Tapo
 strip's plug 3 is "Mac Mini Proxmox", plug 4 is "WD My Book", as set in the
 Tapo app) and the ids are stale from when the templates were created. The
-dashboards show the real names ("Mac Mini (homelab host)", "WD My Book"); the
+dashboards show the real names ("Homelab host", "WD My Book"; the plug was
+renamed "Homelab" in the Tapo app on 2026-12-16); the
 homelab host is the old Proxmox machine, wiped to Debian in place. The radon fan is the plug
 `switch.bedside_lamp`, deliberately labelled "Radon Fan" everywhere.
 
