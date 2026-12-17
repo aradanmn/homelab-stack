@@ -59,11 +59,18 @@ http:
     # demand, so a 502 here usually just means it is off. Needs a DNS rewrite of this
     # name to the Docker host and a UniFi rule letting this host reach the Framework
     # on 8080.
+    # 2026-12-16 (Scott, option A): Traefik adds the server's API key to every
+    # request on this route, so the chat page (and the Home Assistant "Local
+    # AI" panel that embeds it) never asks for it on any device. The cost:
+    # anyone who can reach ai-web (home network, VPN; the name is not public)
+    # can use the model without a key. The Framework's own :8080 still needs it.
     ai-rtr:
       rule: "Host(`ai-web.{{ env "DOMAIN" }}`)"
       entryPoints:
         - websecure
       tls: {}
+      middlewares:
+        - ai-api-key
       service: ai-svc
 
     # Exists ONLY to make Traefik request the wildcard certificate, through
@@ -81,6 +88,14 @@ http:
         domains:
           - main: "*.{{ env "DOMAIN" }}"
       service: noop@internal
+
+  middlewares:
+    # LOCAL_AI_API_KEY comes from the BWS secret homelab-stack-env (see
+    # docker-compose.yml); "set" replaces any key a browser sends itself.
+    ai-api-key:
+      headers:
+        customRequestHeaders:
+          Authorization: "Bearer {{ env "LOCAL_AI_API_KEY" }}"
 
   services:
     unifi-svc:

@@ -27,7 +27,7 @@ secrets, each holding the whole file's bytes:
 
 | BWS secret | File it replaces |
 |---|---|
-| `homelab-stack-env` | `.env` (CF_DNS_API_TOKEN) |
+| `homelab-stack-env` | `.env` (CF_DNS_API_TOKEN, and since 2026-12-16 LOCAL_AI_API_KEY, the Framework llama.cpp server's key that Traefik sends for ai-web) |
 | `monitoring-adguard-exporter-env` | `appdata/adguard-exporter/env` (already in the vault) |
 | `monitoring-unpoller-up-conf` | `appdata/unpoller/up.conf` (already) |
 | `monitoring-ha-scrape-token` | `/run/homelab-stack/ha_scrape_token`, stored without a trailing newline; since 2026-11-07 read only by `scripts/ha_mark_success.sh` (restic success into Home Assistant), the Prometheus scrape is gone |

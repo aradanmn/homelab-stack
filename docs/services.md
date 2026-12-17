@@ -148,7 +148,13 @@ is UniFi at `https://10.0.1.1`.
   switch or Siri), so it is often off.
 - **Reach:** `https://ai-web.home.example.com` (Traefik route in
   `rules/routers.yml` to `LOCAL_AI_URL` in `.env`), or the Framework
-  directly on port 8080. The page asks for its API key once per browser.
+  directly on port 8080. Through ai-web, Traefik adds the API key itself
+  (middleware `ai-api-key`, since 2026-12-16), so the page and the Home
+  Assistant "Local AI" panel never ask for it; anyone on the home network or
+  VPN can use the model there. Port 8080 directly still asks once per browser.
+  The key is `LOCAL_AI_API_KEY` in the BWS secret `homelab-stack-env`; it must
+  equal `~/.config/local-ai/api-key` on the Framework (rotate both together,
+  then `sudo systemctl restart homelab-stack-secrets.service homelab-stack.service`).
 - **Needs:** a DNS rewrite of `ai-web` to this host, and a UniFi rule that
   lets this host reach the Framework on TCP 8080.
 - **Check:** `curl -s -o /dev/null -w '%{http_code}\n' https://ai-web.home.example.com/health`

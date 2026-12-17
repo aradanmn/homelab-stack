@@ -160,6 +160,10 @@ services:
       - NAS_URL=${NAS_URL:?set NAS_URL in .env}
       - HA_URL=${HA_URL:?set HA_URL in .env}
       - LOCAL_AI_URL=${LOCAL_AI_URL:?set LOCAL_AI_URL in .env}
+      # Secret, from the BWS secret homelab-stack-env (/run/homelab-stack/env),
+      # like CF_DNS_API_TOKEN. Sent by the ai-api-key middleware. Required, so
+      # a missing value fails the deploy instead of sending "Bearer " (empty).
+      - LOCAL_AI_API_KEY=${LOCAL_AI_API_KEY:?add LOCAL_AI_API_KEY to the BWS secret homelab-stack-env}
     volumes:
       - ./rules:/rules:ro
       - ./certs:/certs:ro
