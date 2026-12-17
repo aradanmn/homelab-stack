@@ -438,6 +438,17 @@ views:
         action: more-info
       grid_options:
         columns: 6
+    - type: tile
+      entity: switch.unnamed_p316m_tapo_p316m_4_2
+      name: Framework PC
+      icon: mdi:power-socket-us
+      color: '#7C93A0'
+      grid_options:
+        columns: 12
+      icon_tap_action:
+        action: toggle
+        confirmation:
+          text: This cuts power to the Framework PC (game builds and the local AI run on it). Shut it down first if it is running. Toggle it?
     - type: heading
       heading: Kitchen
       icon: mdi:stove
@@ -512,7 +523,7 @@ views:
         columns: 6
     - type: tile
       entity: switch.tp_link_power_strip_2d1e_plug_2
-      name: Framework PC
+      name: Steam Machine
       icon: mdi:power-socket-us
       color: '#7FD4C4'
       grid_options:
@@ -520,7 +531,7 @@ views:
       icon_tap_action:
         action: toggle
         confirmation:
-          text: This cuts power to a computer. Shut it down first if it is running. Toggle it?
+          text: This cuts power to the Steam Machine. Shut it down first if it is running. Toggle it?
     - type: tile
       entity: switch.tp_link_power_strip_2d1e_plug_3
       name: Nintendo Switch 2
@@ -742,7 +753,7 @@ views:
         columns: 6
     - type: tile
       entity: sensor.unnamed_p316m_tapo_p316m_3_current_consumption_2
-      name: Mac Mini host power
+      name: Homelab host power
       icon: mdi:server
       color: '#6E8894'
       grid_options:
