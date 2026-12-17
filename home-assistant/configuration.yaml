@@ -307,14 +307,16 @@ template:
         state_class: total
         state: >-
           {{ (states('sensor.unnamed_p316m_tapo_p316m_5_today_s_consumption_2')|float(0) * states('sensor.rpu_electricity_price')|float(0)) | round(3) }}
-      - name: >-
-          {{ state_attr('switch.framework_desktop', 'friendly_name') or 'Framework Desktop' }} Daily Cost
+      # 2026-12-16: the Framework PC is on Computer Desk outlet 4 (entities
+      # suffixed _4_2). Outlet 6 (entity ids framework_desktop*, a stale id)
+      # is empty. unique_id kept so the sensor keeps its entity id.
+      - name: "Framework PC Daily Cost"
         unique_id: framework_desktop_daily_cost
         unit_of_measurement: "USD"
         device_class: monetary
         state_class: total
         state: >-
-          {{ (states('sensor.framework_desktop_today_s_consumption')|float(0) * states('sensor.rpu_electricity_price')|float(0)) | round(3) }}
+          {{ (states('sensor.unnamed_p316m_tapo_p316m_4_today_s_consumption_2')|float(0) * states('sensor.rpu_electricity_price')|float(0)) | round(3) }}
       - name: "Outdoor Temperature"
         unique_id: outdoor_temperature
         unit_of_measurement: "°F"

@@ -83,7 +83,7 @@ views:
       - entity: sensor.tp_link_power_strip_2d1e_plug_1_today_s_consumption
         name: Marantz
       - entity: sensor.tp_link_power_strip_2d1e_plug_2_today_s_consumption
-        name: Framework PC
+        name: Steam Machine
       - entity: sensor.tp_link_power_strip_2d1e_plug_3_today_s_consumption
         name: Nintendo Switch 2
       - entity: sensor.tp_link_power_strip_2d1e_plug_4_today_s_consumption
@@ -112,6 +112,8 @@ views:
         name: HP DeskJet printer
       - entity: sensor.unnamed_p316m_tapo_p316m_3_today_s_consumption_3
         name: NAS (mimir)
+      - entity: sensor.unnamed_p316m_tapo_p316m_4_today_s_consumption_2
+        name: Framework PC
       - entity: sensor.unnamed_p316m_tapo_p316m_3_today_s_consumption_2
         name: Mac Mini host
       - entity: sensor.unnamed_p316m_tapo_p316m_4_today_s_consumption
@@ -252,6 +254,13 @@ views:
       color: '#7C93A0'
       grid_options:
         columns: 6
+    - type: tile
+      entity: sensor.computer_desk_power_strip_framework_desktop_daily_cost
+      name: Framework PC
+      icon: mdi:cash
+      color: '#7C93A0'
+      grid_options:
+        columns: 12
   - type: grid
     cards:
     - type: heading
@@ -266,7 +275,7 @@ views:
         columns: 6
     - type: tile
       entity: sensor.frameworkpc_daily_cost
-      name: Framework PC
+      name: Steam Machine
       icon: mdi:cash
       color: '#D98A87'
       grid_options:
@@ -468,6 +477,7 @@ views:
       - sensor.unnamed_p316m_desk_outlet_current_consumption
       - sensor.unnamed_p316m_tapo_p316m_5_current_consumption_2
       - sensor.nas_power_draw
+      - sensor.unnamed_p316m_tapo_p316m_4_current_consumption_2
   - type: grid
     cards:
     - type: heading
