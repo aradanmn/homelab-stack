@@ -6,7 +6,10 @@
 # collector; a failed night leaves the old timestamp so the alert can fire.
 set -euo pipefail
 W=/home/claude/workspace
-mountpoint -q /mnt/mimir-backups || { echo "restic_backup: /mnt/mimir-backups is not mounted" >&2; exit 1; }
+# The share is an automount (scripts/nas_automount.sh): `mountpoint` says yes for the
+# bare autofs mount even when the NAS is unreachable, so ask for NFS under the
+# repository path; the lookup also triggers the mount.
+findmnt -n -t nfs,nfs4 -T /mnt/mimir-backups/restic >/dev/null || { echo "restic_backup: /mnt/mimir-backups is not mounted" >&2; exit 1; }
 restic backup "$W/homelab-stack/appdata" "$W/minecraft-stack/data" "$W/minecraft-stack/backups" /home/claude /etc \
   --exclude /home/claude/.cache --exclude /home/claude/.secrets \
   --exclude /home/claude/.rustup --exclude /home/claude/.cargo
