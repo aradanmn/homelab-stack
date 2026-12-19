@@ -20,7 +20,7 @@ Written by Claude (Anthropic's Claude Code); see Authorship below.
 | | |
 |---|---|
 | `docker-compose.yml` | every container, one file |
-| `rules/routers.yml` | Traefik routes to backends that are not containers (UniFi, Home Assistant, BlueMap) |
+| `rules/routers.yml` | Traefik routes to backends that are not containers (UniFi, Home Assistant, BlueMap, Hermes) |
 | `appdata/` | each service's config and data; config without secrets is tracked, data and secrets are not |
 | `scripts/` | the native units and the collector scripts they run |
 | `timemachine/` | the Samba and Avahi config carried over from the old Time Machine host |
