@@ -29,12 +29,12 @@ http:
       tls: {}
       service: bluemap-svc
 
-    # Hermes Agent webapp (gateway, user "hermes", port 9120 on this host). The
+    # Hermes Agent webapp, bare name (not a container, so no Docker DNS clash) (gateway, user "hermes", port 9120 on this host). The
     # Hermes Mobile and Desktop apps need an https URL; Hermes signs in with Nous
     # Portal OAuth and must have this name as webapp.public_url, plus Traefik's
     # network (proxy, 172.20.0.0/16) in dashboard.trusted_proxies.
     hermes-rtr:
-      rule: "Host(`hermes-web.{{ env "DOMAIN" }}`)"
+      rule: "Host(`hermes.{{ env "DOMAIN" }}`)"
       entryPoints:
         - websecure
       tls: {}
