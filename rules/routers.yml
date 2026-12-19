@@ -29,6 +29,17 @@ http:
       tls: {}
       service: bluemap-svc
 
+    # Hermes Agent webapp (gateway, user "hermes", port 9120 on this host). The
+    # Hermes Mobile and Desktop apps need an https URL; Hermes signs in with Nous
+    # Portal OAuth and must have this name as webapp.public_url, plus Traefik's
+    # network (proxy, 172.20.0.0/16) in dashboard.trusted_proxies.
+    hermes-rtr:
+      rule: "Host(`hermes-web.{{ env "DOMAIN" }}`)"
+      entryPoints:
+        - websecure
+      tls: {}
+      service: hermes-svc
+
     # Scrypted's own UI (host network, self-signed certificate) behind the
     # wildcard certificate like everything else.
     scrypted-rtr:
@@ -93,6 +104,11 @@ http:
       loadBalancer:
         servers:
           - url: "{{ env "BLUEMAP_URL" }}"
+
+    hermes-svc:
+      loadBalancer:
+        servers:
+          - url: "{{ env "HERMES_URL" }}"
 
     scrypted-svc:
       loadBalancer:

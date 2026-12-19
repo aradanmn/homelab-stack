@@ -154,6 +154,22 @@ is UniFi at `https://10.0.1.1`.
 - **Check:** `curl -s -o /dev/null -w '%{http_code}\n' https://ai-web.home.example.com/health`
   gives 200 while the model service runs and 502 while it is off.
 
+## Hermes Agent (native on the host, user `hermes`)
+
+- **For:** the Hermes Agent gateway and its webapp, which the Hermes Mobile
+  and Desktop apps connect to. Runs as the systemd user service
+  `hermes-gateway` of the `hermes` user, listening on port 9120.
+- **Reach:** `https://hermes-web.home.example.com` (Traefik route in
+  `rules/routers.yml` to `HERMES_URL` in `.env`). In the mobile app use
+  **Connect to a Self-Hosted Server**, that URL with no port, and sign in
+  with the Nous account.
+- **Needs:** a DNS rewrite of `hermes-web` to this host, and on the Hermes
+  side (as `hermes`): `webapp.public_url` set to that URL
+  (`hermes webapp register --public-url ...`) and Traefik's network in
+  `dashboard.trusted_proxies` (`["172.20.0.0/16"]`).
+- **Check:** `curl -s https://hermes-web.home.example.com/api/status` shows
+  `"overall": "ok"`.
+
 ## Native on the host (not containers)
 
 | Unit | What | Source | Secret it reads |

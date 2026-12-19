@@ -156,6 +156,7 @@ services:
       - DOMAIN=${DOMAIN:?set DOMAIN in .env}
       - UNIFI_URL=${UNIFI_URL:?set UNIFI_URL in .env}
       - BLUEMAP_URL=${BLUEMAP_URL:?set BLUEMAP_URL in .env}
+      - HERMES_URL=${HERMES_URL:?set HERMES_URL in .env}
       - SCRYPTED_URL=${SCRYPTED_URL:?set SCRYPTED_URL in .env}
       - NAS_URL=${NAS_URL:?set NAS_URL in .env}
       - HA_URL=${HA_URL:?set HA_URL in .env}
