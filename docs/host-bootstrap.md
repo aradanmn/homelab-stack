@@ -109,16 +109,21 @@ The `arp_announce=2` line makes eno1.40 sign the ARP requests it sends with its 
 The two route `up`/`down` lines send traffic for the IoT network (10.0.107.0/24, where the Reolink "Front" camera lives) out this interface. The controller's policy "Allow Scrypted to R…" (Media to IoT, TCP, destination 10.0.107.100) matches on the source MAC, so edit it in Settings, Policy Engine and change its source MAC to `02:00:5e:00:53:40` (it held the old Scrypted LXC's `bc:24:11:87:33:eb`). Without the route and the new MAC, Scrypted reaches the camera as TS_Server and every connection to 10.0.107.100 times out. Check: `ip route get 10.0.107.100` shows `dev eno1.40 src 10.0.40.107`, and `timeout 4 bash -c 'exec 3<>/dev/tcp/10.0.107.100/9000' && echo open` prints `open`.
 
 ```
-# 3b. mounts: the Time Machine USB disk and the NAS backup share
-mkdir -p /mnt/timemachine /mnt/mimir-backups
+# 3b. mounts: the Time Machine USB disk and the two NAS shares (backups, retrogames)
+mkdir -p /mnt/timemachine /mnt/mimir-backups /mnt/mimir-retrogames
 cat >> /etc/fstab <<'EOT'
 UUID=c9e83c5b-df0e-4739-a1c1-fa648ec2894e  /mnt/timemachine     ext4  defaults,nofail  0 2
-10.0.10.40:/volume1/pve-backups         /mnt/mimir-backups   nfs   vers=3,nofail     0 0
+10.0.10.40:/volume1/pve-backups /mnt/mimir-backups nfs vers=3,nofail,_netdev,x-systemd.automount,x-systemd.mount-timeout=30s 0 0
+10.0.10.40:/volume1/retrogames /mnt/mimir-retrogames nfs vers=3,ro,nofail,_netdev,x-systemd.automount,x-systemd.mount-timeout=30s 0 0
 EOT
-systemctl daemon-reload && mount -a && df -h /mnt/timemachine /mnt/mimir-backups
+systemctl daemon-reload && mount /mnt/timemachine && systemctl start remote-fs.target
+ls /mnt/mimir-backups/ /mnt/mimir-retrogames/ >/dev/null   # first use mounts them; not mount -a, which would mount over the automounts
+df -h /mnt/timemachine /mnt/mimir-backups /mnt/mimir-retrogames
 ls /mnt/mimir-backups/dump | tail -3
 ```
-Both must show. If the NFS mount fails, the NAS export allows client 10.0.10.10 only; check the box really has .10.
+All three must show. If an NFS mount fails, the NAS exports allow client 10.0.10.10 only; check the box really has .10.
+
+The NAS shares are automounts: systemd mounts each at first use and tries again at every later use, so a boot that comes up before the network does not leave them down. On 2026-12-15 18:10 the box booted after a basement power loss 30 s before the gateway; the old boot-time mounts failed with "Network is unreachable", nothing retried them, restic failed three nights running, and `minecraft-backup` bound an empty local folder in place of the share. `scripts/nas_automount.sh` (run as root, safe to repeat) moves an existing box to these lines. Check: `systemctl is-active mnt-mimir\x2dbackups.automount mnt-mimir\x2dretrogames.automount` prints `active` twice. A container that bind-mounts a share (`minecraft-backup`) still needs the NAS reachable when Docker starts it; after an early boot, check it with `docker exec minecraft-backup grep offload /proc/mounts` (must say `nfs`) and restart it if not.
 
 ```
 # 3c. free port 53 and give the host's own resolver HA first, then the gateway, then one public server, never itself
@@ -353,7 +358,7 @@ HA Green's own AdGuard (DNS 2, 10.0.10.20) is kept identical by the `adguard-syn
 
 As root on the box. The repository path and passphrase come from BWS (`restic-env`, fetched to `/run/homelab-stack/restic.env`); nothing is written to `/etc`. The loop loads the two lines literally, so symbols in the passphrase are safe (do not `source` the file):
 ```
-mountpoint /mnt/mimir-backups                                 # must say "is a mountpoint"
+findmnt -t nfs,nfs4 -T /mnt/mimir-backups/restic           # must print an nfs line (/mnt/mimir-backups/restic before the first init: use /mnt/mimir-backups/)
 while IFS= read -r l || [ -n "$l" ]; do export "$l"; done < /run/homelab-stack/restic.env
 restic init                                                   # uses RESTIC_REPOSITORY and RESTIC_PASSWORD
 restic backup /home/claude/workspace/homelab-stack/appdata /home/claude/workspace/minecraft-stack/data /home/claude/workspace/minecraft-stack/backups /home/claude /etc --exclude /home/claude/.cache --exclude /home/claude/.secrets
